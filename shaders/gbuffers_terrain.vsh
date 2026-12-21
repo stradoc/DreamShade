@@ -13,12 +13,12 @@ out vec3 playerPos;  // the player position without pitch/yaw
 out vec4 glcolor;    // colors which handle biome tint and shading
 
 void main() {
-  vec3 playerPos = (gbufferModelViewInverse * gl_ModelViewMatrix * gl_Vertex).xyz;
-  vec3 worldPos  = playerPos + cameraPosition;
-  vec4 vertex    = gl_Vertex;
-  texcoord       = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
-  lmcoord        = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
-  glcolor        = gl_Color;
+  playerPos     = (gbufferModelViewInverse * gl_ModelViewMatrix * gl_Vertex).xyz;
+  vec3 worldPos = playerPos + cameraPosition;
+  vec4 vertex   = gl_Vertex;
+  texcoord      = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
+  lmcoord       = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
+  glcolor       = gl_Color;
 
   // LEAVES
   if (mc_Entity.x == 10001.0) {

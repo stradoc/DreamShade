@@ -1,6 +1,7 @@
 #version 330 compatibility
 
 in vec2 texcoord;
+uniform sampler2D shadowtex0;
 layout(location = 0) out vec4 fragColor;
 uniform sampler2D colortex0;
 
