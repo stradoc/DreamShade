@@ -7,9 +7,10 @@ uniform vec3 cameraPosition;
 in vec2 mc_Entity;
 in vec2 mc_midTexCoord;
 
-out vec2 texcoord;  // texture coordinates for each block
-out vec2 lmcoord;   // lightmap
-out vec4 glcolor;   // colors which handle biome tint and shading
+out vec2 texcoord;   // texture coordinates for each block
+out vec2 lmcoord;    // lightmap
+out vec3 playerPos;  // the player position without pitch/yaw
+out vec4 glcolor;    // colors which handle biome tint and shading
 
 void main() {
   vec3 playerPos = (gbufferModelViewInverse * gl_ModelViewMatrix * gl_Vertex).xyz;
